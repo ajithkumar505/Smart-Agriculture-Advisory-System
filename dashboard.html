@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agri Advisor - Dashboard</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mukta+Malar:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+                <h2>Agri<span>Advisor</span></h2>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#section-home" class="nav-item active" onclick="activateNav(this)">
+                    <i class="fas fa-home"></i>
+                    <span>முகப்பு (Home)</span>
+                </a>
+                <a href="#section-diagnosis" class="nav-item" onclick="activateNav(this)">
+                    <i class="fas fa-microscope"></i>
+                    <span>பயிர் பரிசோதனை</span>
+                </a>
+                <a href="#section-diagnosis" class="nav-item" onclick="activateNav(this)">
+                    <i class="fas fa-seedling"></i>
+                    <span>உரங்கள் பரிந்துரை</span>
+                </a>
+                <a href="#section-schemes" class="nav-item" onclick="activateNav(this)">
+                    <i class="fas fa-hand-holding-dollar"></i>
+                    <span>அரசு திட்டங்கள்</span>
+                </a>
+                <a href="#section-home" class="nav-item" onclick="activateNav(this)">
+                    <i class="fas fa-cloud-sun-rain"></i>
+                    <span>வானிலை (Weather)</span>
+                </a>
+            </nav>
+
+            <script>
+                function activateNav(element) {
+                    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+                    element.classList.add('active');
+                }
+            </script>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="section-home">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="welcome-text">
+                    <h1 class="greeting" id="greeting-text">வணக்கம், உழவரே! 👋</h1>
+                    <p id="weather-forecast-text">உங்களுக்கான இன்றைய வானிலை தரவு பெறப்படுகிறது...</p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="weather-widget" id="live-weather-widget"
+                        style="cursor: pointer; padding: 10px 18px; border-radius:30px; box-shadow:0 4px 12px rgba(0,0,0,0.05); display: flex; align-items:center; gap:10px; background:white;">
+                        <i class="fas fa-spinner fa-spin" id="weather-icon"
+                            style="color:var(--primary-color); font-size:18px;"></i>
+                        <span id="weather-temp"
+                            style="font-weight:600; color:var(--text-main); font-size:15px;">கணக்கிடப்படுகிறது...</span>
+                    </div>
+                    <div class="lang-switch">
+                        <button class="lang-btn active">தமிழ்</button>
+                        <button class="lang-btn">EN</button>
+                    </div>
+                    <div class="profile-pic">
+                        <img src="https://ui-avatars.com/api/?name=Farmer&background=E5F8ED&color=097334" alt="Profile">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-body">
+
+                <!-- Quick Actions / Diagnosis Section -->
+                <section class="action-panel glass-card custom-shadow fade-in" id="section-diagnosis"
+                    style="scroll-margin-top: 100px;">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-stethoscope"></i> பயிர் நோய் கண்டுபிடிப்பு (AI Scanner)</h2>
+                        <p>புகைப்படம் எடுத்தோ அல்லது பட்டியலிலிருந்தோ உங்கள் பயிரின் நோயைக் கண்டறியவும்.</p>
+                    </div>
+
+                    <!-- Toggle Buttons -->
+                    <div class="diagnosis-options"
+                        style="display:flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+                        <button class="btn-secondary active" id="btn-tab-camera"
+                            style="flex:1; padding:12px; border-radius:8px; border:1px solid var(--primary-color); background:var(--primary-light); color:var(--primary-dark); cursor:pointer; font-weight:600; display:flex; justify-content:center; align-items:center; gap:8px;">
+                            <i class="fas fa-camera"></i> கேமரா மூலம் (Camera)
+                        </button>
+                        <button class="btn-secondary" id="btn-tab-manual"
+                            style="flex:1; padding:12px; border-radius:8px; border:1px solid var(--border-color); background:#fff; color:var(--text-muted); cursor:pointer; font-weight:600; display:flex; justify-content:center; align-items:center; gap:8px;">
+                            <i class="fas fa-list"></i> பட்டியல் மூலம் (Manual)
+                        </button>
+                    </div>
+
+                    <!-- Camera Section -->
+                    <div id="camera-section" style="text-align: center; margin-bottom: 20px;">
+                        <div
+                            style="background:#1e293b; border-radius:12px; overflow:hidden; position:relative; width:100%; max-width:400px; margin:0 auto; display:flex; justify-content:center; align-items:center; aspect-ratio:4/3; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                            <video id="camera-stream" autoplay playsinline
+                                style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+                            <canvas id="camera-canvas" style="display: none;"></canvas>
+                            <img id="captured-photo"
+                                style="width: 100%; height: 100%; object-fit: cover; display: none;" />
+
+                            <div id="camera-overlay"
+                                style="position:absolute; top:0; left:0; right:0; bottom:0; display:flex; justify-content:center; align-items:center; background:rgba(0,0,0,0.4);">
+                                <button id="start-camera-btn"
+                                    style="background:var(--primary-color); color:white; border:none; padding:12px 24px; border-radius:30px; cursor:pointer; font-weight:bold; box-shadow: 0 4px 12px rgba(11,138,68,0.4); display:flex; align-items:center; gap:10px;">
+                                    <i class="fas fa-video"></i> கேமராவைத் திற
+                                </button>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 16px; min-height: 48px;">
+                            <button class="btn-primary" id="capture-btn"
+                                style="display: none; margin: 0 auto; background:#e11d48; padding: 12px 28px;">
+                                <i class="fas fa-camera-retro"></i> புகைப்படம் எடு & முடிவை அறி
+                            </button>
+                            <div id="ai-scanning" class="hidden"
+                                style="color: var(--primary-color); font-weight: bold; font-size:15px; margin-top:12px; display:flex; justify-content:center; align-items:center; gap:8px;">
+                                <i class="fas fa-expand fa-spin"></i> AI உங்களின் புகைப்படத்தை பரிசோதிக்கிறது...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manual Dropdown Section -->
+                    <div id="manual-section" class="diagnosis-form hidden" style="display: none;">
+                        <div class="form-group" style="width:100%; max-width:400px; margin:0 auto; margin-bottom:16px;">
+                            <label for="crop-select" style="text-align:left;">பயிரைத் தேர்ந்தெடுக்கவும்</label>
+                            <div class="select-wrapper">
+                                <select id="crop-select" class="fancy-select">
+                                    <option value="" disabled selected>பயிரை தேர்வு செய்க...</option>
+                                </select>
+                                <i class="fas fa-chevron-down drop-icon"></i>
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="analyze-btn"
+                            style="margin:0 auto; display:flex; justify-content:center;">
+                            பரிசோதி <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Result Area -->
+                    <div id="diagnosis-result" class="result-box hidden"></div>
+                </section>
+
+                <!-- Statistics / Updates -->
+                <section class="stats-grid">
+                    <div class="stat-card slide-up" style="--delay: 0.1s">
+                        <div class="stat-icon green-bg"><i class="fas fa-tractor"></i></div>
+                        <div class="stat-info">
+                            <h3>சாகுபடி பதிவு</h3>
+                            <p>3 பயிர்கள்</p>
+                        </div>
+                    </div>
+                    <div class="stat-card slide-up" style="--delay: 0.2s">
+                        <div class="stat-icon blue-bg"><i class="fas fa-droplet"></i></div>
+                        <div class="stat-info">
+                            <h3>மண் வளம்</h3>
+                            <p>வளமான செம்மண்</p>
+                        </div>
+                    </div>
+                    <div class="stat-card slide-up" style="--delay: 0.3s">
+                        <div class="stat-icon orange-bg"><i class="fas fa-sun"></i></div>
+                        <div class="stat-info">
+                            <h3>பருவம்</h3>
+                            <p>குறுவை எதிர்பார்ப்பு</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Government Schemes Slider/Grid -->
+                <section class="schemes-section slide-up" style="--delay: 0.4s; scroll-margin-top: 90px;"
+                    id="section-schemes">
+                    <div class="section-title">
+                        <h2><i class="fas fa-award"></i> உங்களுக்கு ஏற்ற அரசு திட்டங்கள்</h2>
+                        <a href="#" class="view-all">அனைத்தும் பார்க்க</a>
+                    </div>
+                    <div class="schemes-grid" id="schemes-container">
+                        <!-- Cards injected via JS -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
